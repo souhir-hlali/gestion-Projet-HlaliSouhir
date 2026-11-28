@@ -34,7 +34,7 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
 
     @Override
     public ProjetDetaille getProjetDetailleById(Long id) {
-        return projetDetailleRepository.findById(id).orElse(null);
+        return projetDetailleRepository.findById(id).orElseThrow(() -> new RuntimeException("ProjetDetaille introuvable"));
     }
 
     @Override
@@ -49,8 +49,8 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
 
     @Override
     public ProjetDetaille assignProjetDetailleToProjet(Long projetDetailleId, Long projetId) {
-        ProjetDetaille projetDetaille = projetDetailleRepository.findById(projetDetailleId).orElse(null);
-        Projet projet = projetRepository.findById(projetId).orElse(null);
+        ProjetDetaille projetDetaille = projetDetailleRepository.findById(projetDetailleId).orElseThrow(() -> new RuntimeException("ProjetDetaille introuvable"));
+        Projet projet = projetRepository.findById(projetId).orElseThrow(() -> new RuntimeException("ProjetDetaille introuvable"));
         projetDetaille.setProjet(projet);
         return projetDetailleRepository.save(projetDetaille);
     }
